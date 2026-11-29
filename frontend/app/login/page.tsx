@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { errorMessage } from "@/lib/api";
 import { Icon } from "@/components/Icon";
+import { HeartVisual } from "@/components/HeartVisual";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const DEMO_ACCOUNTS = [
@@ -80,6 +81,8 @@ export default function LoginPage() {
             />
           </svg>
         </div>
+        <HeartVisual className="pointer-events-none absolute right-0 top-0 z-0 hidden w-[14rem] xl:block 2xl:w-[16rem]" />
+
         <div className="relative">
           <div className="flex items-center gap-2.5">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15 text-white ring-1 ring-inset ring-white/25 backdrop-blur">
@@ -93,10 +96,10 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <h1 className="mt-14 max-w-xl text-[2.6rem] font-semibold leading-[1.08] tracking-tight text-white">
+          <h1 className="mt-14 max-w-xl text-[2.6rem] font-semibold leading-[1.08] tracking-tight text-white xl:max-w-[30rem] xl:pr-56">
             Explainable renal evidence, prepared for human review.
           </h1>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/70">
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/70 xl:pr-56">
             PREDICTMED organises longitudinal eGFR and creatinine records, assesses data quality, and routes deterministic
             evidence summaries to authorised clinicians. It never diagnoses, stages or recommends treatment.
           </p>
@@ -132,16 +135,19 @@ export default function LoginPage() {
 
       <section className="relative z-10 flex min-h-screen flex-col justify-center px-5 py-12 sm:px-10 lg:min-h-0 lg:px-16">
         <div className="mx-auto w-full max-w-sm">
-          <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)]">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M3 13h3l2-6 3.5 12 2.5-9 2 3h5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-[var(--ink)]">PREDICTMED</p>
-              <p className="text-[0.62rem] uppercase tracking-[0.14em] text-[var(--ink-muted)]">Renal Intelligence</p>
+          <div className="mb-8 flex items-center justify-between gap-3 lg:hidden">
+            <div className="flex items-center gap-2.5">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 13h3l2-6 3.5 12 2.5-9 2 3h5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-[var(--ink)]">PREDICTMED</p>
+                <p className="text-[0.62rem] uppercase tracking-[0.14em] text-[var(--ink-muted)]">Renal Intelligence</p>
+              </div>
             </div>
+            <HeartVisual className="h-16 w-16 shrink-0" />
           </div>
 
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink)]">Welcome back</h2>

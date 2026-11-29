@@ -508,6 +508,34 @@
     background: radial-gradient(circle at 60% 40%, rgba(150, 210, 240, 0.40), rgba(150, 210, 240, 0) 70%);
   }
 
+  /* Anatomical heart hero: slow pulse on the organ, breathing halo on the
+     connector nodes. Decorative only; flattened under reduced motion. */
+  .heart-art {
+    overflow: visible;
+    filter: drop-shadow(0 26px 60px rgba(40, 60, 160, 0.45));
+  }
+  .heart-body {
+    transform-box: fill-box;
+    transform-origin: 50% 60%;
+    animation: heart-beat 4.6s ease-in-out infinite;
+  }
+  @keyframes heart-beat {
+    0%, 100% { transform: scale(1); }
+    9% { transform: scale(1.035); }
+    18% { transform: scale(1); }
+    27% { transform: scale(1.018); }
+    38% { transform: scale(1); }
+  }
+  .heart-node {
+    animation: heart-node 3.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes heart-node {
+    0%, 100% { opacity: 0.45; transform: scale(0.85); }
+    45% { opacity: 1; transform: scale(1.15); }
+  }
+
   .hover-lift {
     transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, border-color 260ms ease;
   }

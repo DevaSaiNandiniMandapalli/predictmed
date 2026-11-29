@@ -98,7 +98,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
                       href={item.href}
                       onClick={onNavigate}
                       aria-current={active ? "page" : undefined}
-                      className={`group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.83rem] font-medium transition-colors ${
+                      className={`nav-link group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.83rem] font-medium transition-colors ${
                         active
                           ? "bg-[var(--accent-soft)] text-[var(--accent-strong)]"
                           : "text-[var(--ink-soft)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
@@ -207,12 +207,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-[var(--bg)]">
+    <div className="relative isolate min-h-screen bg-[var(--bg)]">
+      <div className="app-ambient" aria-hidden="true">
+        <span className="blob-a" />
+        <span className="blob-b" />
+        <span className="blob-c" />
+      </div>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[90] focus:rounded-lg focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:text-sm focus:shadow-lg">
         Skip to content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[var(--line)] bg-[var(--surface)] lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] backdrop-blur-xl lg:flex">
         <div className="flex h-16 items-center border-b border-[var(--line)] px-3">
           <Brand />
         </div>
@@ -247,8 +252,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       ) : null}
 
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] px-3 backdrop-blur-md sm:px-5">
+      <div className="relative z-10 lg:pl-64">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_80%,transparent)] px-3 backdrop-blur-xl sm:px-5">
           <div className="flex min-w-0 items-center gap-2">
             <button type="button" className="btn btn-ghost btn-sm lg:hidden" onClick={() => setDrawer(true)} aria-label="Open navigation">
               <Icon name="menu" size={20} />

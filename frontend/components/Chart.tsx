@@ -113,8 +113,8 @@ export function LineChart({ series, ariaLabel, height = 260 }: { series: Series[
           const areaPath = `${path} L${coords[coords.length - 1].x.toFixed(1)},${H - PAD.bottom} L${coords[0].x.toFixed(1)},${H - PAD.bottom} Z`;
           return (
             <g key={s.key}>
-              {coords.length > 1 ? <path d={areaPath} fill={`url(#${gradientId}-${s.key})`} /> : null}
-              <path d={path} fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+              {coords.length > 1 ? <path d={areaPath} className="chart-area" fill={`url(#${gradientId}-${s.key})`} /> : null}
+              <path d={path} className="chart-line" pathLength={1} fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
               {coords.map((c, i) => (
                 <circle
                   key={`${s.key}-${i}`}

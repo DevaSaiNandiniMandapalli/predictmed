@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
+import { CountUp } from "./motion";
 import { STATUS_TONE, titleCase } from "@/lib/format";
 
 export function Badge({ children, tone = "badge-neutral", icon }: { children: ReactNode; tone?: string; icon?: IconName }) {
@@ -109,6 +110,9 @@ export function StatCard({
   icon,
   tone = "accent",
   href,
+  className = "",
+  visual,
+  pulse = false,
 }: {
   label: string;
   value: ReactNode;
@@ -116,6 +120,9 @@ export function StatCard({
   icon: IconName;
   tone?: "accent" | "warning" | "danger" | "info" | "neutral";
   href?: string;
+  className?: string;
+  visual?: ReactNode;
+  pulse?: boolean;
 }) {
   const tones: Record<string, string> = {
     accent: "text-[var(--accent)] bg-[var(--accent-soft)]",
@@ -125,15 +132,19 @@ export function StatCard({
     neutral: "text-[var(--ink-muted)] bg-[var(--surface-3)]",
   };
   const body = (
-    <div className="card h-full p-4 transition-colors hover:border-[var(--line-strong)] sm:p-5">
+    <div className={`card card-premium hover-lift h-full p-4 sm:p-[1.15rem] ${className}`}>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--ink-muted)]">{label}</p>
-        <span className={`grid h-8 w-8 place-items-center rounded-lg ${tones[tone]}`}>
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[var(--ink-muted)]">{label}</p>
+        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${tones[tone]}`}>
           <Icon name={icon} size={16} />
         </span>
       </div>
-      <p className="mt-3 text-2xl font-semibold tabular-nums tracking-tight text-[var(--ink)]">{value}</p>
-      {hint ? <p className="mt-1 text-xs text-[var(--ink-muted)]">{hint}</p> : null}
+      <p className="mt-2.5 flex items-baseline gap-2 text-[1.6rem] font-semibold leading-none tabular-nums tracking-tight text-[var(--ink)]">
+        {typeof value === "number" ? <CountUp value={value} /> : value}
+        {pulse ? <span className="live-dot text-[var(--accent)]" aria-hidden="true" /> : null}
+      </p>
+      {visual ? <div className="mt-3">{visual}</div> : null}
+      {hint ? <p className="mt-1.5 text-[0.72rem] leading-snug text-[var(--ink-muted)]">{hint}</p> : null}
     </div>
   );
   return href ? <Link href={href} className="block rounded-[var(--radius-card)] focus-visible:outline-offset-4">{body}</Link> : body;

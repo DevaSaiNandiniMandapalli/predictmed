@@ -50,12 +50,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg)] lg:grid lg:grid-cols-[1.05fr_1fr]">
-      <div className="absolute right-3 top-3 z-10">
+    <div className="relative isolate min-h-screen bg-[var(--bg)] lg:grid lg:grid-cols-[1.05fr_1fr]">
+      <div className="app-ambient" aria-hidden="true">
+        <span className="blob-a" />
+        <span className="blob-b" />
+      </div>
+      <div className="absolute right-3 top-3 z-20">
         <ThemeToggle />
       </div>
 
-      <section className="relative hidden overflow-hidden border-r border-[var(--line)] bg-[var(--surface)] lg:flex lg:flex-col lg:justify-between lg:p-10">
+      <section className="relative z-10 hidden overflow-hidden border-r border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_86%,transparent)] backdrop-blur-xl lg:flex lg:flex-col lg:justify-between lg:p-10">
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
         <div className="relative">
           <div className="flex items-center gap-2.5">
@@ -104,7 +108,7 @@ export default function LoginPage() {
         </div>
       </section>
 
-      <section className="flex min-h-screen flex-col justify-center px-5 py-12 sm:px-10 lg:min-h-0 lg:px-16">
+      <section className="relative z-10 flex min-h-screen flex-col justify-center px-5 py-12 sm:px-10 lg:min-h-0 lg:px-16">
         <div className="mx-auto w-full max-w-sm">
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)]">

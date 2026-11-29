@@ -21,12 +21,19 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [slow, setSlow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
 
   useEffect(() => {
     if (!loading && user) router.replace("/");
   }, [loading, user, router]);
+
+  useEffect(() => {
+    if (!submitting) return;
+    const timer = setTimeout(() => setSlow(true), 4000);
+    return () => { clearTimeout(timer); setSlow(false); };
+  }, [submitting]);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -186,12 +193,17 @@ export default function LoginPage() {
               {submitting ? (
                 <>
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--accent-ink)]/40 border-t-[var(--accent-ink)]" />
-                  Signing in…
+                  {slow ? "Waking the secure service…" : "Signing in…"}
                 </>
               ) : (
                 <>Sign in <Icon name="arrowRight" size={16} /></>
               )}
             </button>
+            {submitting && slow ? (
+              <p role="status" className="text-center text-xs text-[var(--ink-muted)]">
+                The service was idle and is starting up. This can take up to a minute — please keep this page open.
+              </p>
+            ) : null}
           </form>
 
           <div className="mt-7 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">

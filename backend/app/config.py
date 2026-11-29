@@ -7,6 +7,8 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     app_name: str = "PREDICTMED"
     version: str = "1.0.0"
+    # Reported by /api/health; the deployment sets ENVIRONMENT=production.
+    environment: str = "development"
     # SQLite by default so the demo runs anywhere; set DATABASE_URL to a Postgres
     # DSN (postgresql+psycopg://...) for the production-shaped deployment.
     database_url: str = "sqlite:///./predictmed.db"

@@ -46,7 +46,7 @@ def health(db: Session = Depends(get_db)):
         "status": "ok" if db_ok else "degraded",
         "app": settings.app_name,
         "version": settings.version,
-        "environment": "development",
+        "environment": settings.environment,
         "database": {
             "connected": db_ok,
             "engine": engine.url.get_backend_name(),

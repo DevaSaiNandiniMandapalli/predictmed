@@ -65,6 +65,25 @@ Shared password: `PredictMed#2026`
 
 ---
 
+## Live deployment
+
+| Service | URL |
+| --- | --- |
+| App | https://predictmed-web.onrender.com |
+| API | https://predictmed-api.onrender.com |
+| Health | https://predictmed-api.onrender.com/api/health |
+
+Both are Render free-tier web services in `ohio`, built from this repository
+(`rootDir`: `backend` and `frontend`), with a Render Postgres 16 instance behind
+the API. `DATABASE_URL`, `COOKIE_SECURE=true` and `ENVIRONMENT=production` are
+set on the API service; the frontend only needs `API_ORIGIN`, and its Next.js
+`/api` rewrite keeps cookies and CSRF first-party.
+
+Free-tier caveats: services sleep after ~15 minutes idle, so the first request
+after a pause takes 30-60 seconds; the free Postgres instance expires 30 days
+after creation. Redeploys run `alembic upgrade head` and the idempotent seed on
+startup, so the demo data survives restarts but not a database expiry.
+
 ## Checks
 
 ```bash

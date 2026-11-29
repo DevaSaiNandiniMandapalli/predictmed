@@ -3,6 +3,8 @@
 **Agentic AI for Early Detection of Chronic Kidney Disease (CKD) Deterioration**
 Team DARKSEC · Virtusa Jatayu Season 6
 
+**Live demo: https://predictmed-web.onrender.com/login**
+
 PREDICTMED manages patient laboratory records, analyses longitudinal eGFR and creatinine
 trends, flags data-quality problems, produces transparent source-linked explanations, and
 runs an eight-stage deterministic evidence workflow that ends in an authorized human
@@ -69,6 +71,7 @@ Shared password: `PredictMed#2026`
 
 | Service | URL |
 | --- | --- |
+| **Sign-in page** | **https://predictmed-web.onrender.com/login** |
 | App | https://predictmed-web.onrender.com |
 | API | https://predictmed-api.onrender.com |
 | Health | https://predictmed-api.onrender.com/api/health |
@@ -87,10 +90,10 @@ startup, so the demo data survives restarts but not a database expiry.
 ## Checks
 
 ```bash
-cd backend  && ../.venv/bin/python -m pytest -q     # 35 tests
+cd backend  && ../.venv/bin/python -m pytest -q     # 39 tests
 cd frontend && npm run typecheck && npm run lint
 cd frontend && npm run build
-cd frontend && E2E_BASE_URL=http://127.0.0.1:3000 npx playwright test   # 20 tests
+cd frontend && E2E_BASE_URL=http://127.0.0.1:3000 npx playwright test   # 22 tests
 ```
 
 ---

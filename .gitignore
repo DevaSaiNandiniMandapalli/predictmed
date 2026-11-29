@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+backend/predictmed.db
+backend/test_predictmed.db
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# Local env
+.env
+.env.*

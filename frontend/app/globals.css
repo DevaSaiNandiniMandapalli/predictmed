@@ -3,74 +3,78 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f4f6f7;
-  --bg-elevated: #eef2f3;
+  --bg: #f2f5fd;
+  --bg-elevated: #e9effb;
   --surface: #ffffff;
-  --surface-2: #f8fafb;
-  --surface-3: #f1f5f6;
-  --ink: #0d1a1e;
-  --ink-soft: #33474d;
-  --ink-muted: #61737a;
-  --line: #dfe6e8;
-  --line-strong: #cbd6d9;
-  --accent: #0f766e;
-  --accent-strong: #0b5d57;
+  --surface-2: #f7f9fe;
+  --surface-3: #edf2fc;
+  --ink: #16203a;
+  --ink-soft: #34405e;
+  --ink-muted: #5f6b88;
+  --line: #dde5f6;
+  --line-strong: #c5d2ec;
+  --accent: #4a6ae0;
+  --accent-strong: #3550c4;
   --accent-ink: #ffffff;
-  --accent-soft: #e4f2ef;
-  --accent-ring: rgba(15, 118, 110, 0.35);
-  --positive: #0f766e;
-  --positive-soft: #e4f2ef;
+  --accent-soft: #e9efff;
+  --accent-ring: rgba(74, 106, 224, 0.35);
+  --positive: #157a61;
+  --positive-soft: #e3f4ee;
   --warning: #a35a09;
   --warning-soft: #fdf3e3;
   --danger: #b42318;
   --danger-soft: #fdecea;
-  --info: #1d4ed8;
-  --info-soft: #eaeffd;
-  --shadow-card: 0 1px 2px rgba(13, 26, 30, 0.04), 0 8px 24px -16px rgba(13, 26, 30, 0.18);
-  --shadow-pop: 0 12px 40px -12px rgba(13, 26, 30, 0.22);
-  --grid-line: rgba(13, 26, 30, 0.05);
-  --ambient-1: rgba(13, 148, 136, 0.18);
-  --ambient-2: rgba(37, 99, 235, 0.10);
-  --ambient-3: rgba(16, 185, 129, 0.12);
-  --hairline-hi: rgba(255, 255, 255, 0.9);
-  --sheen: rgba(15, 118, 110, 0.10);
-  --shadow-hover: 0 2px 4px rgba(13, 26, 30, 0.05), 0 20px 40px -24px rgba(13, 26, 30, 0.28);
+  --info: #3d5bd0;
+  --info-soft: #e9efff;
+  --shadow-card: 0 1px 2px rgba(22, 32, 58, 0.04), 0 10px 28px -18px rgba(52, 72, 140, 0.24);
+  --shadow-pop: 0 16px 44px -14px rgba(38, 54, 110, 0.26);
+  --grid-line: rgba(45, 66, 130, 0.06);
+  --ambient-1: rgba(84, 118, 232, 0.20);
+  --ambient-2: rgba(154, 126, 224, 0.16);
+  --ambient-3: rgba(104, 196, 232, 0.16);
+  --hairline-hi: rgba(255, 255, 255, 0.95);
+  --sheen: rgba(94, 126, 232, 0.12);
+  --shadow-hover: 0 2px 4px rgba(22, 32, 58, 0.05), 0 22px 42px -24px rgba(44, 62, 128, 0.34);
+  --hero-grad: linear-gradient(132deg, #eef2ff 0%, #cfdcfc 52%, #e6dcfa 100%);
+  --hero-glow: radial-gradient(60% 120% at 82% 30%, rgba(90, 132, 240, 0.28), transparent 70%);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #070d11;
-  --bg-elevated: #0a1217;
-  --surface: #0e181d;
-  --surface-2: #122027;
-  --surface-3: #16262e;
-  --ink: #e9f0f2;
-  --ink-soft: #c3d1d6;
-  --ink-muted: #8ba0a8;
-  --line: #1d2c34;
-  --line-strong: #2a3d46;
-  --accent: #2dd4bf;
-  --accent-strong: #5eead4;
-  --accent-ink: #04211f;
-  --accent-soft: #0e2a29;
-  --accent-ring: rgba(45, 212, 191, 0.35);
-  --positive: #34d399;
-  --positive-soft: #0d2a22;
+  --bg: #080b18;
+  --bg-elevated: #0b1023;
+  --surface: #10172e;
+  --surface-2: #141d3a;
+  --surface-3: #1a2446;
+  --ink: #e9eefb;
+  --ink-soft: #c2cbe6;
+  --ink-muted: #8c98bd;
+  --line: #1d2848;
+  --line-strong: #2a3760;
+  --accent: #7d9bf7;
+  --accent-strong: #a5baff;
+  --accent-ink: #0a1024;
+  --accent-soft: #16204a;
+  --accent-ring: rgba(125, 155, 247, 0.38);
+  --positive: #47cfae;
+  --positive-soft: #0c2a29;
   --warning: #fbbf24;
   --warning-soft: #2a2110;
   --danger: #f87171;
   --danger-soft: #2c1516;
-  --info: #93b4ff;
-  --info-soft: #131d33;
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03), 0 18px 40px -24px rgba(0, 0, 0, 0.9);
-  --shadow-pop: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
-  --grid-line: rgba(255, 255, 255, 0.05);
-  --ambient-1: rgba(45, 212, 191, 0.16);
-  --ambient-2: rgba(59, 130, 246, 0.16);
-  --ambient-3: rgba(20, 184, 166, 0.10);
-  --hairline-hi: rgba(255, 255, 255, 0.10);
-  --sheen: rgba(45, 212, 191, 0.10);
-  --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.04), 0 26px 50px -26px rgba(0, 0, 0, 0.95);
+  --info: #9db6ff;
+  --info-soft: #131d3a;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04), 0 20px 44px -26px rgba(0, 0, 0, 0.95);
+  --shadow-pop: 0 26px 64px -22px rgba(0, 0, 0, 0.9);
+  --grid-line: rgba(160, 180, 255, 0.06);
+  --ambient-1: rgba(94, 126, 240, 0.24);
+  --ambient-2: rgba(150, 110, 220, 0.20);
+  --ambient-3: rgba(88, 190, 226, 0.12);
+  --hairline-hi: rgba(255, 255, 255, 0.14);
+  --sheen: rgba(125, 155, 247, 0.12);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.05), 0 28px 54px -26px rgba(0, 0, 0, 1);
+  --hero-grad: linear-gradient(132deg, #16224a 0%, #1b2a5e 52%, #2b2358 100%);
+  --hero-glow: radial-gradient(60% 120% at 82% 30%, rgba(110, 140, 250, 0.30), transparent 70%);
   color-scheme: dark;
 }
 
@@ -99,7 +103,7 @@
   --color-info-soft: var(--info-soft);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --radius-card: 14px;
+  --radius-card: 18px;
 }
 
 @layer base {
@@ -161,7 +165,7 @@
   .card-muted {
     background-color: var(--surface-2);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 14px;
     min-width: 0;
   }
   .btn {
@@ -170,8 +174,8 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.5rem;
-    padding: 0 0.9rem;
-    border-radius: 10px;
+    padding: 0 0.95rem;
+    border-radius: 12px;
     border: 1px solid transparent;
     font-size: 0.875rem;
     font-weight: 550;
@@ -222,7 +226,7 @@
     min-height: 2rem;
     padding: 0 0.65rem;
     font-size: 0.8125rem;
-    border-radius: 8px;
+    border-radius: 10px;
   }
   .input {
     width: 100%;
@@ -460,6 +464,48 @@
   .card-premium > * {
     position: relative;
     z-index: 1;
+  }
+
+  /* Hero band: the soft indigo-to-mauve wash used behind primary dashboard
+     copy, with a single focused light source on the right. */
+  .hero-surface {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-image: var(--hero-grad);
+    border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+    border-radius: 22px;
+    box-shadow: var(--shadow-card);
+  }
+  .hero-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--hero-glow);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-surface > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Authentication brand panel: deep indigo with mauve and cyan light.
+     Fixed dark artwork in both themes, so its text is white throughout. */
+  .brand-panel {
+    color: #e9eeff;
+    background-color: #22317d;
+    background-image:
+      radial-gradient(120% 90% at 78% -10%, rgba(124, 158, 255, 0.55) 0%, transparent 58%),
+      radial-gradient(90% 80% at 10% 105%, rgba(150, 112, 214, 0.45) 0%, transparent 62%),
+      linear-gradient(158deg, #2a3b8f 0%, #27378a 42%, #1a275f 100%);
+  }
+  .brand-orb {
+    background: radial-gradient(circle at 35% 30%, rgba(178, 202, 255, 0.55), rgba(178, 202, 255, 0) 68%);
+    filter: blur(6px);
+  }
+  .brand-orb-2 {
+    background: radial-gradient(circle at 60% 40%, rgba(150, 210, 240, 0.40), rgba(150, 210, 240, 0) 70%);
   }
 
   .hover-lift {

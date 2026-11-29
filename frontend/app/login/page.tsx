@@ -66,25 +66,37 @@ export default function LoginPage() {
         <ThemeToggle />
       </div>
 
-      <section className="relative z-10 hidden overflow-hidden border-r border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_86%,transparent)] backdrop-blur-xl lg:flex lg:flex-col lg:justify-between lg:p-10">
-        <div className="grid-bg pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+      <section className="brand-panel relative z-10 hidden overflow-hidden lg:flex lg:flex-col lg:justify-between lg:p-10">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <span className="brand-orb absolute -left-24 top-10 h-80 w-80 rounded-full" />
+          <span className="brand-orb brand-orb-2 absolute -right-16 bottom-0 h-96 w-96 rounded-full" />
+          <svg className="absolute inset-x-0 top-1/3 h-56 w-full opacity-25" viewBox="0 0 800 200" fill="none">
+            <path
+              d="M0 120 H120 l18 -30 14 60 16 -46 12 16 H300 l14 -10 10 10 H420 l16 -24 12 48 14 -34 10 10 H580 l16 -40 14 70 16 -54 12 24 H800"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
         <div className="relative">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)]">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15 text-white ring-1 ring-inset ring-white/25 backdrop-blur">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M3 13h3l2-6 3.5 12 2.5-9 2 3h5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
             <div>
-              <p className="text-sm font-semibold tracking-tight text-[var(--ink)]">PREDICTMED</p>
-              <p className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-[var(--ink-muted)]">Renal Intelligence Platform</p>
+              <p className="text-sm font-semibold tracking-tight text-white">PREDICTMED</p>
+              <p className="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-white/60">Renal Intelligence Platform</p>
             </div>
           </div>
 
-          <h1 className="mt-14 max-w-xl text-[2.6rem] font-semibold leading-[1.08] tracking-tight text-[var(--ink)]">
+          <h1 className="mt-14 max-w-xl text-[2.6rem] font-semibold leading-[1.08] tracking-tight text-white">
             Explainable renal evidence, prepared for human review.
           </h1>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/70">
             PREDICTMED organises longitudinal eGFR and creatinine records, assesses data quality, and routes deterministic
             evidence summaries to authorised clinicians. It never diagnoses, stages or recommends treatment.
           </p>
@@ -96,18 +108,21 @@ export default function LoginPage() {
               { icon: "workflow" as const, label: "8-stage agentic workflow" },
               { icon: "shield" as const, label: "RBAC, CSRF & audit trail" },
             ].map((item) => (
-              <li key={item.label} className="card-muted flex items-center gap-2.5 px-3 py-2.5">
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+              <li
+                key={item.label}
+                className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/10 px-3 py-2.5 backdrop-blur-sm"
+              >
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/15 text-white">
                   <Icon name={item.icon} size={15} />
                 </span>
-                <span className="text-xs font-medium text-[var(--ink-soft)]">{item.label}</span>
+                <span className="text-xs font-medium text-white/85">{item.label}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="relative mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.7rem] text-[var(--ink-muted)]">
-          <span className="font-medium text-[var(--ink-soft)]">DARKSEC · Virtusa Jatayu Season 6</span>
+        <div className="relative mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.7rem] text-white/60">
+          <span className="font-medium text-white/85">DARKSEC · Virtusa Jatayu Season 6</span>
           <span aria-hidden="true">•</span>
           <span>Human-in-the-loop by design</span>
           <span aria-hidden="true">•</span>

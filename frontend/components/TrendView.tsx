@@ -6,10 +6,10 @@ import { LineChart, type Series } from "./Chart";
 import { EmptyState, KeyValue, SectionCard } from "./ui";
 import { QualityBadge } from "./DataQuality";
 
-const CREATININE_COLORS = ["#7c3aed", "#b45309", "#0e7490"];
+const CREATININE_COLORS = ["#7c5cf0", "#b45309", "#0e7490"];
 
 export function TrendView({ trends, compact = false, title = "eGFR trend" }: { trends: Trends; compact?: boolean; title?: string }) {
-  const egfrSeries: Series[] = [{ key: "egfr", label: "eGFR", unit: "mL/min/1.73m²", points: trends.egfr_points, color: "#0f766e" }];
+  const egfrSeries: Series[] = [{ key: "egfr", label: "eGFR", unit: "mL/min/1.73m²", points: trends.egfr_points, color: "var(--accent)" }];
   const creatinineSeries: Series[] = trends.creatinine_units.map((unit, index) => ({
     key: `creatinine-${unit}`,
     label: `Creatinine (${unit})`,

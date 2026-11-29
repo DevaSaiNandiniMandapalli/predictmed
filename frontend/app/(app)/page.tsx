@@ -43,15 +43,32 @@ export default function DashboardPage() {
 
   return (
     <>
-      <section className="card card-premium rise relative overflow-hidden p-5 sm:p-6 lg:p-7">
-        <div
+      <section className="hero-surface rise relative p-5 sm:p-6 lg:p-7">
+        <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(120% 150% at 88% -20%, var(--accent-soft) 0%, transparent 58%), radial-gradient(80% 120% at 0% 120%, var(--surface-2) 0%, transparent 60%)",
-          }}
-        />
+          className="pointer-events-none absolute -bottom-2 right-0 hidden h-40 w-[38rem] max-w-[60%] opacity-40 lg:block"
+          viewBox="0 0 600 150"
+          fill="none"
+        >
+          <path
+            d="M0 96 H96 l14 -22 12 44 14 -34 10 12 H214 l12 -8 10 8 H300 l14 -18 10 36 12 -26 10 8 H420 l14 -30 12 52 14 -40 10 18 H600"
+            stroke="var(--accent)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="chart-line"
+            pathLength={1}
+          />
+          <path
+            d="M0 96 H96 l14 -22 12 44 14 -34 10 12 H214 l12 -8 10 8 H300 l14 -18 10 36 12 -26 10 8 H420 l14 -30 12 52 14 -40 10 18 H600"
+            stroke="var(--accent)"
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeOpacity="0.12"
+            className="chart-line"
+            pathLength={1}
+          />
+        </svg>
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">

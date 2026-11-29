@@ -1,4 +1,6 @@
 from functools import lru_cache
+
+from pydantic import field_validator
 from pydantic_settings import BaseSettings
 
 
@@ -14,6 +16,17 @@ class Settings(BaseSettings):
     # /api, so in normal use requests are same-origin.
     cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
     max_import_rows: int = 5000
+
+    @field_validator("database_url")
+    @classmethod
+    def _force_psycopg_driver(cls, value: str) -> str:
+        # Managed platforms hand out "postgresql://" DSNs; this project ships psycopg 3,
+        # not psycopg2, so point SQLAlchemy at the right driver.
+        if value.startswith("postgresql://"):
+            return value.replace("postgresql://", "postgresql+psycopg://", 1)
+        if value.startswith("postgres://"):
+            return value.replace("postgres://", "postgresql+psycopg://", 1)
+        return value
 
     class Config:
         env_file = ".env"

@@ -81,8 +81,8 @@ EMR integration or a batch job. A typed HTTP boundary with an OpenAPI schema giv
 test 43 API behaviours directly without a browser.
 
 **B3. What are the eight workflow stages?**
-Patient context retrieval, laboratory series assembly, data-quality assessment, trend computation,
-explanation generation, model readiness check, evidence summary, audit completion. They are implemented
+Patient Context Retrieval, Laboratory Data Retrieval, Data Quality Assessment, Trend Analysis,
+Explanation Retrieval, Evidence Summary Preparation, Human Review Routing, Audit Completion. They are implemented
 as an ordered, resumable sequence in `backend/app/engine.py`; each stage records its own status, so a
 workflow can be inspected or cancelled mid-flight.
 

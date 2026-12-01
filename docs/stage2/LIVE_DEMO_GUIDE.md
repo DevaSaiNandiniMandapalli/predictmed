@@ -86,8 +86,8 @@ replacing it."
 
 ### 4:10-5:00 · Prediction readiness and dataset governance (50 s)
 
-11. Open **Readiness**. Read the four blockers aloud - briefly, do not enumerate every field.
-12. Open **Datasets** (governance). Show the approval state of each source.
+11. Open **Model Readiness**. Read the four blockers aloud - briefly, do not enumerate every field.
+12. Open **Dataset Governance**. Show the approval state of each source.
 
 **Should appear:** `prediction_available: false`; registry entries for the rejected baseline and the
 candidate gradient-boost model; dataset rows with approval flags - MIMIC-IV not requested, eICU blocked,
@@ -109,7 +109,7 @@ evidence changed underneath it."
 
 ### 6:20-7:30 · Human-in-the-loop review (70 s)
 
-15. Note the new item in the **Review queue**.
+15. Note the new item in the **Review Queue**.
 16. Sign out, sign in as `reviewer@predictmed.health`, return to the queue and open the item. The workspace
     has six tabs: context, trends, quality, explain, evidence, decision.
 17. Open **Evidence**, then **6 · Review decision** and record a decision (approve, or return with a comment -
@@ -123,7 +123,7 @@ human-in-the-loop boundary, enforced server-side."
 
 ### 7:30-8:20 · Audit trail and settings (50 s)
 
-18. Sign back in as `admin@predictmed.health`, open **Audit**.
+18. Sign back in as `admin@predictmed.health`, open **Audit Logs**.
 19. Show the newest entries: the workflow run, the review decision, the sign-ins.
 20. Open **Settings** or the profile menu and switch the theme dark, then back.
 

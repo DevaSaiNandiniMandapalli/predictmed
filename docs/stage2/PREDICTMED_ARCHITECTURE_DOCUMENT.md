@@ -335,7 +335,7 @@ ability to record clinical decisions.
 | Boundary | Threats considered | Controls |
 | --- | --- | --- |
 | Internet → Next.js | XSS, clickjacking, MIME sniffing, referer leakage | CSP (`default-src 'self'`, inline script/style only for theme), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP, HSTS in production, `poweredByHeader: false` |
-| Browser → API | Session theft, CSRF, replay | HttpOnly + Secure + SameSite=Lax cookie, hashed session tokens, CSRF double-submit, 12-hour expiry |
+| Browser → API | Session theft, CSRF, replay | HttpOnly + Secure + SameSite=Lax cookie, hashed session tokens, session-bound CSRF token, 12-hour expiry |
 | Browser → API (abuse) | Credential stuffing, brute force | `LoginThrottle` per (IP, email): 8 failures → 429 with `Retry-After`, audited; generic "Invalid email or password" message |
 | API → database | SQL injection | SQLAlchemy expression language only; no string-built SQL |
 | Uploaded CSV | Oversized or malformed input | Row cap (5000), per-row validation, dry-run preview, typed parsing, duplicate detection via the natural-key constraint |

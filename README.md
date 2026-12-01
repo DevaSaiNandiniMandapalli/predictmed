@@ -23,7 +23,7 @@ clinical review. It does **not** diagnose patients, stage CKD or recommend treat
 | Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 |
 | Backend | Python 3.13, FastAPI, Pydantic 2, SQLAlchemy 2, Alembic |
 | Database | PostgreSQL 16 in the deployment; SQLite for local development (`DATABASE_URL` overrides) |
-| Security | Argon2id hashing, server-side sessions, CSRF double-submit, RBAC, audit log, login throttling, security headers |
+| Security | Argon2id hashing, server-side sessions, session-bound CSRF tokens, RBAC, audit log, login throttling, security headers |
 | Tests | Pytest (backend), Playwright (frontend end-to-end) |
 
 ---

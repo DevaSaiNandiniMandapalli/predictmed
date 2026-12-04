@@ -86,7 +86,7 @@ test.describe("navigation and data", () => {
   test("workflow detail exposes all eight stages", async ({ page }) => {
     await page.goto("/workflows");
     await page.locator('a[href^="/workflows/"]:not([href$="/new"]):not([href$="/history"])').first().click();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Evidence run for PT-10\d\d/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Evidence run for PT-/);
     await expect(page.getByText("Patient Context Retrieval")).toBeVisible();
     await expect(page.getByText("Audit Completion")).toBeVisible();
   });

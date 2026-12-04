@@ -7,12 +7,6 @@ import { errorMessage } from "@/lib/api";
 import { Icon } from "@/components/Icon";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-const DEMO_ACCOUNTS = [
-  { role: "Admin", email: "admin@predictmed.health", scope: "Full access, audit & users" },
-  { role: "Reviewer", email: "reviewer@predictmed.health", scope: "Clinical review decisions" },
-  { role: "Analyst", email: "analyst@predictmed.health", scope: "Patients, labs, workflows" },
-  { role: "Viewer", email: "viewer@predictmed.health", scope: "Read-only access" },
-];
 
 export default function LoginPage() {
   const { login, user, loading } = useAuth();
@@ -223,25 +217,11 @@ export default function LoginPage() {
 
           <div className="mt-7 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
             <p className="flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-              <Icon name="info" size={13} /> Demo environment · synthetic data
+              <Icon name="info" size={13} /> Evaluation access · synthetic data
             </p>
-            <ul className="mt-2 space-y-1.5">
-              {DEMO_ACCOUNTS.map((account) => (
-                <li key={account.email} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                  <button
-                    type="button"
-                    onClick={() => { setEmail(account.email); setPassword("PredictMed#2026"); setError(null); }}
-                    className="text-left text-xs font-medium text-[var(--accent-strong)] hover:underline"
-                    title={`Use ${account.role} demo account`}
-                  >
-                    {account.role}
-                  </button>
-                  <span className="min-w-0 truncate text-[0.7rem] text-[var(--ink-muted)]">{account.email}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-[0.68rem] text-[var(--ink-muted)]">
-              Shared demo password: <span className="mono">PredictMed#2026</span> — select a role to fill the form.
+            <p className="mt-2 text-[0.68rem] leading-relaxed text-[var(--ink-muted)]">
+              Sign-in details are issued by the DARKSEC team for each review session. This
+              environment holds synthetic de-identified records only — no patient data.
             </p>
           </div>
 

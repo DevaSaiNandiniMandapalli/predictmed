@@ -2,6 +2,7 @@ import hashlib
 import hmac
 import json
 import secrets
+import threading
 from datetime import datetime, timedelta, timezone
 
 from argon2 import PasswordHasher
@@ -36,6 +37,57 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 def _token_hash(raw: str) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()
+
+
+class LoginThrottle:
+    """Failed-sign-in counter per (client IP, email).
+
+    In-process and therefore per worker: it stops password guessing against one
+    account from one address, which is what a single free-tier instance needs.
+    A multi-instance deployment would move the same counters to Redis.
+    """
+
+    def __init__(self) -> None:
+        self._failures: dict[str, tuple[int, datetime]] = {}
+        self._lock = threading.Lock()
+
+    def _prune(self, now: datetime) -> None:
+        window = get_settings().login_lockout_seconds
+        for key, (_, first) in list(self._failures.items()):
+            if (now - first).total_seconds() > window:
+                del self._failures[key]
+
+    def retry_after(self, key: str) -> int:
+        settings = get_settings()
+        now = datetime.now(timezone.utc)
+        with self._lock:
+            self._prune(now)
+            entry = self._failures.get(key)
+            if not entry:
+                return 0
+            count, first = entry
+            if count < settings.login_max_failures:
+                return 0
+            return max(1, settings.login_lockout_seconds - int((now - first).total_seconds()))
+
+    def record_failure(self, key: str) -> None:
+        now = datetime.now(timezone.utc)
+        with self._lock:
+            self._prune(now)
+            count, first = self._failures.get(key, (0, now))
+            self._failures[key] = (count + 1, first)
+
+    def reset(self, key: str) -> None:
+        with self._lock:
+            self._failures.pop(key, None)
+
+
+login_throttle = LoginThrottle()
+
+
+def login_key(request: Request, email: str) -> str:
+    client = request.client.host if request.client else "unknown"
+    return f"{client}|{email.strip().lower()}"
 
 
 def create_session(db: Session, user: User, response: Response) -> SessionToken:

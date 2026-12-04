@@ -16,7 +16,8 @@ test("sign-in survives a cold-start gateway error", async ({ page }) => {
   });
 
   await page.goto("/login");
-  await page.getByRole("button", { name: /Admin/ }).click();
+  await page.locator("#email").fill("admin@predictmed.health");
+  await page.locator("#password").fill("PredictMed#2026");
   await page.getByRole("button", { name: /Sign in/ }).click();
 
   await expect(page.getByRole("status")).toContainText(/starting up/i);

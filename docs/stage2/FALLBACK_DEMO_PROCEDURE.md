@@ -29,7 +29,7 @@ Nothing is broken; the instance was only asleep.
 
 1. Open https://predictmed-api.onrender.com/api/health and wait for `{"status": "ok"}`.
 2. Open https://predictmed-web.onrender.com/login and sign in.
-3. Continue `LIVE_DEMO_GUIDE.md` from **0:40**.
+3. Continue `LIVE_DEMO_GUIDE.md` from **0:40** (each step names the module slide on screen behind it).
 
 Say: "That pause is the free tier waking up - the production configuration is what you are looking at."
 Do not apologise twice and do not comment on cost beyond that sentence.
@@ -82,7 +82,8 @@ production database generates a random one instead.
 
 * Say plainly: "Render is unreachable from this room, so this is the same build running locally against the
   seeded synthetic database."
-* Everything else in `LIVE_DEMO_GUIDE.md` applies unchanged - same routes, same roles, same eight stages.
+* Everything else in `LIVE_DEMO_GUIDE.md` applies unchanged - same routes, same roles, same eight stages,
+  same 7:15 route, same 7:25 - 14:40 window inside the slot.
 * Cookies are not `Secure` locally, so do not demonstrate the cookie attributes as "production"; the
   verified production header captures are in `POC_TESTING_REPORT.md` §5 and `SECURITY_ARCHITECTURE.md`.
 
@@ -94,8 +95,9 @@ Use when neither Render nor a local server can be shown.
 
 ### C1. What to open
 
-1. **The deck itself.** Slides 17-18 are the product; the appendix slides 26-27 give the route and the
-   evidence map.
+1. **The deck itself.** The live route normally runs over slides 10-16 (7:25 - 14:40 in the slot); with no
+   deployment, walk the **screenshots** on slides 17-18 instead, which are the captured product. Appendix
+   slide 26 is the demo route and slide 27 the evidence map.
 2. **`docs/stage2/screenshots/`** - 23 PNG captures from the production build, in this order (all captured at desktop width unless named mobile):
 
 | Screenshot | Shows |

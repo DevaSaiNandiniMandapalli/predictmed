@@ -108,7 +108,7 @@ packet for review.
 | FR-16 | A return requires a comment; approval requires unchanged evidence | Implemented | `routers/reviews.submit_review` |
 | FR-17 | Privileged actions are written to an audit log readable by admins | Implemented | `security.audit`, `GET /api/audit` |
 | FR-18 | Light and dark themes persist across reloads without flash | Implemented | `lib/theme.tsx`, pre-paint script |
-| FR-19 | UI is usable from 360 px mobile to desktop | Implemented | responsive Tailwind layouts; Playwright desktop + mobile projects |
+| FR-19 | UI is usable on desktop and on a phone-width viewport | Implemented | responsive Tailwind layouts; Playwright runs a desktop (1440×900) and a Pixel 7 (412 px) project; mobile captures are taken at 390 px |
 | FR-20 | Failed sign-ins are rate limited | Implemented | `security.LoginThrottle`, 8 failures / 300 s |
 | FR-21 | Model prediction is available only when a model is approved | Implemented (never triggered) | readiness logic; `prediction_available: false` |
 
@@ -290,7 +290,7 @@ sequenceDiagram
         else valid and active
             A->>D: insert sessions row (token hash, csrf token, expiry = now + 12h)
             A->>A: reset failure counter
-            A->>D: audit login.succeeded
+            A->>D: audit login.success
             A-->>B: Set-Cookie pm_session (HttpOnly) + pm_csrf
         end
     end
@@ -514,6 +514,11 @@ external model is called."
 
 Implemented in `backend/app/engine.py`. The engine is an orchestrator, not a model: each stage
 is a discrete unit with its own status, output and timing, and the sequence is deterministic.
+
+The table below numbers the stages 1–8 for reading. The `workflow_stages.stage_index` column
+stores the same eight stages as **0–7**: index 0 is `patient_context`, index 6 is
+`review_routing`, and index 7 is `audit_completion`. `reviews.submit_review` writes
+`current_stage = 6` for a returned decision and `current_stage = 7` for an approved one.
 
 | # | Stage (`stage_key`) | What it does |
 | --- | --- | --- |

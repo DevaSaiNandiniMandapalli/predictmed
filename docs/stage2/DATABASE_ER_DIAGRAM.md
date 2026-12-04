@@ -120,7 +120,7 @@ erDiagram
         int id PK
         string name "128"
         string version "32"
-        string status "24: unavailable|registered|validated"
+        string status "24: free text - seeded as candidate|rejected"
         string target "128"
         text notes "nullable"
         datetime updated_at "tz-aware"
@@ -130,7 +130,7 @@ erDiagram
         int id PK
         string name "160"
         string provider "160"
-        string access_status "24: evaluated|restricted|access-granted|rejected"
+        string access_status "24: free text - seeded as available|not_requested|blocked"
         boolean target_approved "default false"
         text findings "nullable"
         date reviewed_at "nullable"
@@ -170,5 +170,15 @@ erDiagram
   PostgreSQL `jsonb`.
 * `model_registry` and `dataset_sources` are reference/register tables with no relationship
   to patients or workflows; Module 03 and Module 03A read them to report readiness.
+* `model_registry.status` and `dataset_sources.access_status` are **free-text `String(24)`
+  columns with no check constraint, enum or foreign key**; any value can be written. The values
+  shown in the diagram are the ones the seed writes (`candidate` and `rejected` for the two
+  registry entries; `available`, `not_requested` and `blocked` for the three dataset rows).
+  The `# evaluated | restricted | access-granted | rejected` comment still present above
+  `DatasetSource.access_status` in `models.py` is a stale design note, not a constraint.
+* Readiness is derived, not stored: `/api/health` and `/api/readiness` treat a registry entry
+  as inference-capable only when its `status` is exactly `approved`, and no seeded entry has
+  that value, so both endpoints report the model registry as blocked. Validation status is
+  therefore a future state, not a value the read endpoints currently produce.
 * Alembic owns the schema in production; `Base.metadata.create_all` runs only when
   `ENVIRONMENT != production` (local SQLite development).

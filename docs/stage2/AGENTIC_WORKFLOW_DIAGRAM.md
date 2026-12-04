@@ -62,6 +62,9 @@ Guards implemented in the engine and routers:
 
 ## 3. The eight stages
 
+The `#` column is `workflow_stages.stage_index`: it runs **0–7**, so the eighth stage
+(`audit_completion`) has index 7. Prose that counts from one calls the same stage "stage 8".
+
 | # | `stage_key` | `stage_name` | Output recorded in `workflow_stages.output_json` |
 | --- | --- | --- | --- |
 | 0 | `patient_context` | Patient Context Retrieval | patient code, sex, birth year, status, total laboratory record count |
@@ -112,8 +115,8 @@ sequenceDiagram
         ENG->>DB: workflow.status = blocked, error, finished_at
         ENG-->>API: workflow (blocked)
     else all stages complete
-        ENG->>DB: workflow.status = needs_review (stage 6)
-        ENG->>W: stage 7 = Audit Completion, audited true
+        ENG->>DB: workflow.status = needs_review (index 6)
+        ENG->>W: stage 8 (index 7) = Audit Completion, audited true
         ENG-->>API: workflow (needs_review)
     end
 
@@ -204,7 +207,7 @@ Audit trails exist at three levels:
 | Level | Mechanism |
 | --- | --- |
 | Request level | `audit()` in `app/security.py` writes `audit_logs` rows for sign-in, sign-out, throttling, patient and laboratory changes, workflow create/execute/cancel and review decisions |
-| Workflow level | Stage 7 `audit_completion` records `audited: true`, the workflow id, the actor id and the completion time inside the workflow itself |
+| Workflow level | Index 7 `audit_completion` (the eighth stage) records `audited: true`, the workflow id, the actor id and the completion time inside the workflow itself |
 | Evidence level | `evidence_fingerprint` (hash of the patient's laboratory evidence) is stored on the workflow and on each review, so the evidence behind a decision can be reproduced |
 
 The engine's stage-8 record is what allows the review workspace to state that a workflow

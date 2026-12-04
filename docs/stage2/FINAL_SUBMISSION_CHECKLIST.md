@@ -5,7 +5,8 @@
 **Branch under review:** `stage2-submission-preparation` (HEAD: `git log -1 --oneline`)
 **Baseline:** `main` = `origin/main` = `3e2a1c9`
 **Checklist compiled:** 29 November 2026
-**Status:** READY FOR JOINT REVIEW — nothing submitted to Virtusa, nothing pushed, nothing deployed.
+**Status:** READY FOR SUBMISSION REVIEW — approved corrections applied and re-verified on this branch;
+nothing submitted to Virtusa, nothing pushed, nothing merged, nothing deployed.
 
 This document is the single control sheet for the joint review. Every "complete" claim below was
 re-checked on the branch before it was written; each row names the command or check that produced it.
@@ -17,26 +18,32 @@ Document authored by Lemon Code, an AI agent, on behalf of team DARKSEC.
 
 | # | Check | Method | Result |
 |---|---|---|---|
-| 1 | Latest commit and working tree | `git log`, `git status --short --branch` | HEAD `87854d9` before this pass; tree clean; no upstream configured |
+| 1 | Latest commit and working tree | `git log -1 --oneline`, `git status --short --branch` | correction commit on `stage2-submission-preparation` (hash in §13); tree clean after the commit; no upstream configured |
 | 2 | `main` untouched | `git log --oneline -1 main` | `3e2a1c9`, identical to `origin/main` |
-| 3 | Phase 1–4 deliverables committed | `git ls-tree -r --name-only HEAD docs/stage2` | 38 files tracked (15 documents + deck + 23 PNGs), all present |
+| 3 | Phase 1–5 deliverables committed | `git ls-tree -r --name-only HEAD docs/stage2` | 38 files tracked (14 documents + deck + 23 PNGs), all present |
 | 4 | PowerPoint package integrity | zip test, XML parse of all 145 `.xml`/`.rels` parts | valid archive, 0 malformed parts |
 | 5 | PowerPoint structure | relationship resolution across every `.rels` | 27 slides, 27 notes slides, 13 media parts, 0 broken relationships |
 | 6 | Deck text vs source code | 8 stage names compared with `backend/app/engine.py` `STAGES` | 8/8 exact match (corrected in this pass) |
 | 7 | Review workspace tabs vs source | tab ids/labels from `reviews/[workflowId]/page.tsx` | 6/6 match "context, trends, quality, explain, evidence, decision" (corrected) |
 | 8 | Security facts vs source | `security.py`, `config.py`, `manage.py`, `next.config.ts` | Argon2 params, cookie names, header set, throttling 8/300 s, 12 h TTL, 4 roles: all match |
 | 9 | API reference vs live schema | `/openapi.json` compared with `API_REFERENCE.md` | 27 paths / 32 operations, 0 missing, 0 extra |
-| 10 | Diagrams render | Mermaid CLI over `docs/stage2` | `blocks=12 failures=0` |
+| 10 | Diagrams render | `@mermaid-js/mermaid-cli` 11.17.1 over every `mermaid` block in `docs/stage2` | `blocks=12 failures=0` (re-run after the corrections) |
 | 11 | Cross-document numbers | 44 / 22 / 43 tests, 27 paths, 32 operations, 12 patients, 23 screenshots | consistent across all documents and the deck |
-| 12 | Documentation hygiene | `verify_docs.py` (sections, placeholders, screenshot refs) | `missing=[] placeholders=[]`, 23 images present, `total problems: 0` |
+| 12 | Documentation hygiene | `verify_docs.py` (sections, placeholders, screenshot refs) | `missing=[] placeholders=[]` on all 14 documents, 23 images present, `total problems: 0` |
 | 13 | Internal links | `linkcheck.py` | 6 links, 0 problems |
 | 14 | Claim hygiene | grep for accuracy/AUC/validation/eGFR-formula claims | only explicit disclaimers found; no overclaim |
 | 15 | Credential hygiene | grep for password/token assignments in `docs/stage2` | none present |
 | 16 | Demo guide vs application routes | guide steps compared with `frontend/app` routes and `AppShell` nav labels | all referenced screens exist; labels corrected to navigation wording |
-| 17 | Live deployment reachable | `curl` to both Render services | web `/login` 200, API `/api/health` 200 (cold start 24 s / 52 s) |
-| 18 | Local application behaviour | Playwright suite against production build | `22 passed` (1.5 m) |
-| 19 | Backend behaviour | `pytest` | 44 passed |
-| 20 | Functional API checks | scripted run | 43/43 pass |
+| 17 | Live deployment reachable | `curl` to both Render services | web `/login` 200; API `/api/health` 200 with `database.connected: true`, `environment: production` |
+| 18 | Local application behaviour | Playwright suite against the production build (`next start`, local API) | `22 passed` (1.4 m) |
+| 19 | Backend behaviour | `pytest -q` | 44 passed, 0 failed |
+| 20 | Functional API checks | `api_check.py` against the local API | 43/43 pass |
+| 21 | Frontend static checks | `npx tsc --noEmit`, `npx eslint .` | TypeScript clean; ESLint 0 errors, 6 warnings (all pre-existing `react-hooks` advisories) |
+| 22 | Production build | `npm run build` | succeeds; all 27 routes compiled |
+| 23 | Deck notes parity | every notes page compared with `PRESENTATION_SPEAKER_NOTES.md` | 27/27 identical (whitespace-normalised), 0 mismatches |
+| 24 | Deck timing plan | 25 `TIMING` markers parsed from the notes pages | contiguous 0:00 → 20:00, each band equals its stated duration; appendix slides 26–27 carry no marker by design |
+| 25 | Deck geometry | `check.py` plus a box-overlap audit over all shapes on all 27 slides | `slides=27 problems=0`, 0 overflow; slide 16 caption no longer collides with the bullets box |
+| 26 | Deck package integrity | zip test and XML parse of all 145 parts | valid archive, 0 malformed parts, 27 slides, 27 notes pages, 13 media parts |
 
 ### Corrections made during this review pass
 
@@ -53,7 +60,33 @@ Document authored by Lemon Code, an AI agent, on behalf of team DARKSEC.
    Governance, Review Queue, Audit Logs.
 
 Speaker notes were regenerated with the deck and re-verified: every slide's notes are present verbatim in
-`PRESENTATION_SPEAKER_NOTES.md`; 1860 words total, about 14.3 minutes at 130 wpm.
+`PRESENTATION_SPEAKER_NOTES.md`; 1936 words total, about 14.9 minutes at 130 wpm.
+
+### Corrections applied in the final pass
+
+Approved after the joint review audit. Each row is a claim that did not match the code, the API or the
+measured layout, followed by what the artefact now says. No feature, section or slide was removed.
+
+| # | Artefact | Before | After | Source of truth |
+|---|---|---|---|---|
+| 1 | `PREDICTMED_ARCHITECTURE_DOCUMENT.md` | Audit action named `login.succeeded` | `login.success` | `backend/app/routers/auth.py` audit calls |
+| 2 | same | Workflow stages described with prose numbers only, so "stage 7" and "stage 8" referred to the same row in places | Stage table numbers stages 1–8 for reading; an explicit paragraph states `workflow_stages.stage_index` stores **0–7**, names index 0, 6 and 7, and explains that prose counting from one calls the same stage "stage 8" | `backend/app/models.py`, `engine.py` |
+| 3 | same | Responsive support claimed without evidence | FR-19 records what the suite actually covers: Tailwind breakpoints, Playwright projects at 1440×900 and Pixel 7 412 px, mobile captures at 390 px | `frontend/e2e/responsive.spec.ts`, `playwright.config.ts` |
+| 4 | `DATABASE_ER_DIAGRAM.md` | `access_status` shown as `evaluated / restricted / access-granted / rejected` | `available / not_requested / blocked` | `backend/app/seed.py` |
+| 5 | same | Columns implied to be constrained vocabularies | Stated explicitly: both `access_status` and `model_registry.status` are free-text `String(24)` with no enum, check constraint or foreign key; the `models.py` comments are stale design notes | `backend/app/models.py` |
+| 6 | same | Model registry statuses unclear | Seeded values named (`candidate`, `rejected`), and the limitation stated: readiness requires an `approved` entry, none exists, so the prediction gate is blocked by design | `seed.py`, `routers/system.py` |
+| 7 | `AGENTIC_WORKFLOW_DIAGRAM.md` | Stage 7 / Stage 8 used interchangeably | The `#` column is declared to be `stage_index` 0–7; index 6 is `review_routing`, index 7 is `audit_completion` (the eighth stage in prose) | `engine.py` `STAGES` |
+| 8 | `SYSTEM_ARCHITECTURE_DIAGRAM.md` | Middleware labelled as request logging | CORS and security headers only (CSP; HSTS when `COOKIE_SECURE` is on) | `backend/app/main.py` |
+| 9 | same | TLS claim not supported by the code | Render terminates TLS at the edge; the app sets HSTS only with secure cookies; `DATABASE_URL` is used as given with no `sslmode` | `main.py`, `config.py` |
+| 10 | same | Deployment arrow drawn from the database to the service | `CMD -->|starts| UV`, and the database hop labelled as the internal connection string | Render topology |
+| 11 | Deck slide 16 | Caption overlapped the bullets box | Caption 8.5 → 9.0 pt; bullets box lowered 5.55 → 5.88 in and shortened 1.3 → 0.95 in; no other change to the slide | geometry audit, 0 overflow |
+| 12 | Deck slide 15 | Review wording implied any comment | "approved, or returned with the comment the API requires" — the API refuses an approval whose evidence changed after the previous review | `routers/reviews.py` |
+| 13 | Deck slide 14 | One 409 guard implied | Two separate guards named: a workflow that is not runnable, and an approval on changed evidence | `engine.py` |
+| 14 | Deck slide 26 | Role switching instructions and a 9-minute appendix route | Rebuilt as the seven-minute, eight-step route with role switches at the points the accounts allow, and the timings that match slide bands 7:25–14:40 | `LIVE_DEMO_GUIDE.md` |
+| 15 | Deck, small text | Several 8.4–9 pt labels | Raised only where it does not move layout: slide 7 chip 9 → 9.6 pt and audit label 9 → 9.5 pt, slide 16 caption, slide 27 repo line 8.4 → 9.0 pt and item descriptions 8.6 → 9.0 pt | geometry audit |
+| 16 | `PRESENTATION_SPEAKER_NOTES.md`, `LIVE_DEMO_GUIDE.md`, deck notes, slide 2 agenda | Three different timings for the same session (9-minute standalone demo, 25 slide markers, an 18-minute agenda) | One schedule: 18 min content + 1 min running-application screens + 1 min handover, hard stop 20:00, then 10 min Q&A; the live route runs 7:25–14:40 inside the module block as eight steps over slides 10–16 | deck `TIMING` markers, verified contiguous |
+| 17 | `FALLBACK_DEMO_PROCEDURE.md` | Pointed at slides 17–18 as "the product" without saying where the live route sits | Tier C names slides 10–16 as the live window, slides 17–18 as the screenshot substitute, slide 26 as the route and slide 27 as the evidence map | deck structure |
+| 18 | Final evaluation date | Not stated anywhere | Left unchanged and flagged for confirmation in §13; no date was invented | — |
 
 ---
 
@@ -180,8 +213,8 @@ action is still a row.
 
 | Pass | What | Time | Pass criteria |
 |---|---|---|---|
-| 1 | Read the deck aloud with the notes, no slides advanced by hand | 20 min | 18–19 min spoken; no slide overruns its timing band |
-| 2 | Deck + live demo against a warm deployment | 25 min | Demo lands inside 9 minutes; stage 14 shows eight stages; the review decision is recorded |
+| 1 | Read the deck aloud with the notes, no slides advanced by hand | 20 min | 14:30–15:00 spoken (the demo window is read as a signpost); no slide overruns its `TIMING` band |
+| 2 | Deck + live demo against a warm deployment | 20 min + 10 min Q&A | Live route lands at 7:15, inside 7:25–14:40 of the slot; the workflow screen shows eight stages; the review decision is recorded |
 | 3 | Cold-start drill: open the site from sleep, narrate the wait, fall back if it exceeds 60 s | 10 min | `FALLBACK_DEMO_PROCEDURE.md` tier B executed without hesitation |
 | 4 | Q&A dry run from `Q_AND_A_PREPARATION.md` §3, 10 minutes, answers under 60 s | 10 min | No invented metric; "not clinically validated" answer delivered without hedging |
 
@@ -224,7 +257,7 @@ Repository files (all on `stage2-submission-preparation`):
 | `docs/stage2/PREDICTMED_Stage2_Presentation.pptx` | 27-slide deck with speaker notes |
 | `docs/stage2/PRESENTATION_SPEAKER_NOTES.md` | Full script and timing plan |
 | `docs/stage2/Q_AND_A_PREPARATION.md` | Question bank and 10-minute structure |
-| `docs/stage2/LIVE_DEMO_GUIDE.md` | Nine-minute walkthrough |
+| `docs/stage2/LIVE_DEMO_GUIDE.md` | Seven-minute live walkthrough (7:15 route, 7:25–14:40 in the slot) |
 | `docs/stage2/FALLBACK_DEMO_PROCEDURE.md` | Four-tier fallback with screenshot index |
 | `docs/stage2/screenshots/` | 23 captured screens |
 | `docs/stage2/FINAL_SUBMISSION_CHECKLIST.md` | This control sheet |
@@ -238,8 +271,8 @@ https://predictmed-web.onrender.com/login and https://predictmed-api.onrender.co
 
 ## 12. Merge and deployment plan (prepared, not executed)
 
-1. **Pre-merge check** — on the branch: `git status` clean, `87854d9` plus this document committed, §1 checks
-   re-run and green.
+1. **Pre-merge check** — on the branch: `git status` clean, the correction commit at HEAD includes this
+   document, §1 checks re-run and green.
 2. **Pull request** — `stage2-submission-preparation` → `main`, title
    "Stage 2: POC documentation, presentation pack and submission hardening", body summarising the five
    phases and listing the verification results in §1. No user is added as a reviewer without their consent.
@@ -260,23 +293,50 @@ https://predictmed-web.onrender.com/login and https://predictmed-api.onrender.co
 
 ## 13. Status
 
-**READY FOR JOINT REVIEW.**
+**READY FOR SUBMISSION REVIEW.**
 
-Evidence: all Phase 1–4 deliverables exist and are committed on `stage2-submission-preparation`
-(38 tracked files under `docs/stage2`); the deck is a valid OOXML package with 27 slides, 27 notes pages,
-13 media parts and no broken relationships; documentation matches the source on roles, cookies, Argon2
-parameters, throttling, headers, review tabs and all eight workflow stages; the API reference matches the
-running schema exactly; 12 diagrams render; 44 backend tests, 22 browser tests and 43 API checks pass; live
-services answer 200.
+The correction commit is the branch HEAD on `stage2-submission-preparation` (`git log -1 --oneline` prints its
+hash); the tree is clean after it, `main` is still `3e2a1c9` = `origin/main`, and nothing has been pushed,
+merged, deployed or submitted.
 
-Not included in this status, because they need other people or explicit approval:
+Evidence re-run after the corrections: 38 tracked files under `docs/stage2` (14 documents, the deck, 23
+screenshots); the deck is a valid OOXML package of 27 slides, 27 notes pages and 13 media parts with 0
+malformed parts and 0 broken relationships; every notes page matches `PRESENTATION_SPEAKER_NOTES.md` verbatim
+(27/27) and the 25 `TIMING` markers run contiguously from 0:00 to 20:00; the geometry audit reports
+`slides=27 problems=0` with no overflow, so the slide 16 caption collision is gone; 12 Mermaid blocks render
+with 0 failures; 44 backend tests, 22 Playwright tests and 43 API checks pass; TypeScript is clean, ESLint
+reports 0 errors (6 pre-existing warnings) and the production build succeeds; documentation checks report
+`total problems: 0` and 6 internal links with 0 problems; both live services answer 200.
 
-* live password rotation on Render (§4.1),
-* any deployment to Render (§5),
-* faculty and Virtusa mentor sign-off (§6, §7),
-* team-lead onboarding completion (§8),
-* weekly check-in records (§9),
-* the visual pass of the deck in PowerPoint (§10.2).
+### 13.1 Blocked on other people or explicit approval
+
+These are not defects and cannot be closed from this workspace:
+
+| # | Item | Owner | Where |
+|---|---|---|---|
+| B1 | Live rotation of the credential that was published before Phase 1 | Render account owner | §4.1 |
+| B2 | Confirmation that `analyst@predictmed.health` exists with role `analyst` and its password is shared out of band | Account owner | §4.2 |
+| B3 | Production environment variables confirmed (`COOKIE_SECURE`, `CORS_ORIGINS`, `DATABASE_URL`, no `ENABLE_API_DOCS`) | Account owner | §4.3 |
+| B4 | Render free-tier expiry (29 December 2026) acknowledged and calendar reminder set | Account owner | §4.5 |
+| B5 | Deployment approval and execution | Team lead + second member | §5, §12 |
+| B6 | Faculty mentor review of the architecture document | Faculty mentor | §6 |
+| B7 | Virtusa mentor review and module-numbering confirmation | Virtusa mentor | §7 |
+| B8 | Team-lead onboarding into Virtusa | Team lead | §8 |
+| B9 | Weekly 60-minute check-in records | DARKSEC | §9 |
+| B10 | Visual pass of the deck in Microsoft PowerPoint with the real fonts | DARKSEC | §10.2 |
+
+### 13.2 Flagged for confirmation, not changed
+
+* **Final evaluation date.** No date is stated in this checklist or in the deck, and none has been invented.
+  Confirm the date with the Virtusa mentor and record it in §9 before the submission is filed.
+* **Submission channel.** Whether Virtusa takes a repository link, a ZIP, or both is still open; §11 lists the
+  packaging rules for the ZIP case.
+
+### 13.3 Deferred technical items
+
+§3 lists six items (hardcoded seed password in two browser specs, no CI workflow, a stray git-ignored SQLite
+file, the `/dashboard` alias, Render cold starts, and the PowerPoint visual pass). None of them affects a
+claim made in the documents or the deck, and none was changed in this pass.
 
 Nothing has been pushed, merged, deployed or changed in the production database. No submission has been made
 to Virtusa.

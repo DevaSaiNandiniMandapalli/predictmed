@@ -2,7 +2,7 @@
 
 **Team DARKSEC · Virtusa Jatayu Season 6 · Stage 2 final evaluation**
 
-A nine-minute live walkthrough that follows the same order as the deck: capture, analyse, explain,
+A seven-minute live walkthrough that follows the same order as the deck: capture, analyse, explain,
 orchestrate, review, audit. Every step names what should appear on screen, so a step that does not
 appear is a signal to switch to `FALLBACK_DEMO_PROCEDURE.md` instead of improvising.
 
@@ -35,7 +35,10 @@ screen, because the demo switches roles mid-flow.
 
 ## 2. The demo, minute by minute
 
-Total budget: 9 minutes inside a 20-minute slot, with the deck resumed afterwards.
+Total budget: **7 minutes 15 seconds**, played inside slides 10-16 of the twenty-minute slot, from **7:25 to
+14:40**. The module slides stay on screen as signposts; the deck resumes on slide 17. This is the same
+schedule as `PRESENTATION_SPEAKER_NOTES.md` and appendix slide 26. If a step fails, do not recover on stage -
+switch to `FALLBACK_DEMO_PROCEDURE.md`.
 
 ### 0:00-0:40 · Sign in (40 s)
 
@@ -49,7 +52,7 @@ screen you are about to see is permission-aware."
 **If it fails:** cold start - the button spins. Keep talking about the session model (server-side, 12-hour,
 HttpOnly) for up to 60 seconds. If it still has not loaded, go to fallback tier B.
 
-### 0:40-1:40 · Dashboard and readiness banner (60 s)
+### 0:40-1:20 · Dashboard and readiness band (40 s)
 
 4. Point at the readiness summary card.
 5. Point at the recent-activity list.
@@ -59,7 +62,7 @@ users.
 **Say:** "The product's first honest statement is this panel: no model is approved, so nothing here
 pretends to predict. The banner is driven by the API, not by a hard-coded label."
 
-### 1:40-3:10 · Patients and one longitudinal record (90 s)
+### 1:20-2:40 · Patients and one longitudinal record (80 s)
 
 6. Open **Patients**. Show the list, the search field, and the provenance columns.
 7. Open the demo patient that has multiple eGFR observations.
@@ -71,11 +74,22 @@ pretends to predict. The banner is driven by the API, not by a hard-coded label.
 **Say:** "The quality flags are the point. A trend drawn over a 400-day gap is a different claim from a
 trend drawn over two months, so we surface the gap instead of smoothing it away."
 
-### 3:10-4:10 · Explainability payload (60 s)
+### 2:40-3:25 · Prediction readiness and dataset governance (45 s)
 
-9. Open the **Explanation** tab of the same patient (the standalone **Explainability** page offers the same
-   payload through a patient selector).
-10. Show the measured-versus-calculated split, the method name and the fingerprint.
+9. Open **Model Readiness**. Read the four blockers aloud - briefly, do not enumerate every field.
+10. Open **Dataset Governance**. Show the approval state of each source.
+
+**Should appear:** `prediction_available: false`; registry entries for the rejected baseline and the
+candidate gradient-boost model; dataset rows with approval flags - MIMIC-IV not requested, eICU blocked,
+synthetic panel available but not target-approved.
+**Say:** "This is the answer to 'why no accuracy figure' - the gate is in the product and it is auditable.
+A candidate model existing is not the same as a model being approved."
+
+### 3:25-4:15 · Explainability payload (50 s)
+
+11. Open the **Explainability** page and choose the same patient from the selector (the patient page's
+    **Explanation** tab shows the same payload).
+12. Show the measured-versus-calculated split, the method name and the fingerprint.
 
 **Should appear:** measured values and dates separated from calculated change, percentage change,
 duration and median interval; `method: deterministic_change_v1`; `randomness: none`;
@@ -84,18 +98,7 @@ duration and median interval; `method: deterministic_change_v1`; `randomness: no
 returns the same fingerprint. When a model is eventually approved, it plugs into this payload rather than
 replacing it."
 
-### 4:10-5:00 · Prediction readiness and dataset governance (50 s)
-
-11. Open **Model Readiness**. Read the four blockers aloud - briefly, do not enumerate every field.
-12. Open **Dataset Governance**. Show the approval state of each source.
-
-**Should appear:** `prediction_available: false`; registry entries for the rejected baseline and the
-candidate gradient-boost model; dataset rows with approval flags - MIMIC-IV not requested, eICU blocked,
-synthetic panel available but not target-approved.
-**Say:** "This is the answer to 'why no accuracy figure' - the gate is in the product and it is auditable.
-A candidate model existing is not the same as a model being approved."
-
-### 5:00-6:20 · Run the agentic workflow (80 s)
+### 4:15-5:25 · Run the agentic workflow (70 s)
 
 13. Open **Workflows**, choose **New workflow**, select the same patient and confirm. The POC creates and
     runs the workflow immediately (the form always sends `run_now: true`); optional date bounds are left empty.
@@ -107,7 +110,7 @@ status, then an evidence summary when all complete.
 the agentic part: it plans, it records what each stage produced, and it refuses to summarise if the
 evidence changed underneath it."
 
-### 6:20-7:30 · Human-in-the-loop review (70 s)
+### 5:25-6:30 · Human-in-the-loop review (65 s)
 
 15. Note the new item in the **Review Queue**.
 16. Sign out, sign in as `reviewer@predictmed.health`, return to the queue and open the item. The workspace
@@ -121,23 +124,19 @@ which evidence fingerprint.
 **Say:** "The reviewer role can do exactly one thing the others cannot: record a decision. That is the
 human-in-the-loop boundary, enforced server-side."
 
-### 7:30-8:20 · Audit trail and settings (50 s)
+### 6:30-7:15 · Audit trail and settings (45 s)
 
 18. Sign back in as `admin@predictmed.health`, open **Audit Logs**.
 19. Show the newest entries: the workflow run, the review decision, the sign-ins.
-20. Open **Settings** or the profile menu and switch the theme dark, then back.
+20. Switch the theme to dark and back from the profile menu.
 
 **Should appear:** ordered audit rows with actor, action, entity and timestamp; the theme change persists
 across a reload.
 **Say:** "Every write in this system left a row here. That is what makes the review defensible rather than
-a screenshot of a decision."
+a screenshot of a decision. That is the loop end to end - capture, analyse, explain, orchestrate, review,
+audit - all of it on synthetic data, all of it enforced by the API."
 
-### 8:20-9:00 · Hand back (40 s)
-
-21. Return to the deck at the results slide.
-
-**Say:** "That is the loop end to end - capture, analyse, explain, orchestrate, review, audit - all of it
-on synthetic data, all of it enforced by the API."
+The deck resumes on slide 17 at 7:15 on the demo clock, which is 14:40 in the slot.
 
 ---
 

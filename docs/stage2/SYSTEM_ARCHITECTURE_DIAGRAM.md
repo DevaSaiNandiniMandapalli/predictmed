@@ -52,7 +52,7 @@ flowchart TB
     end
 
     subgraph B3["Trust boundary 3 — FastAPI application (Render web service predictmed-api)"]
-        MW["Middleware<br/>CORS · security headers · request logging"]
+        MW["Middleware<br/>CORS · security headers (CSP, HSTS when secure cookies)"]
         AUTH["/api/auth<br/>login · logout · me · permissions · users"]
         CSRF["Security dependencies<br/>get_current_user · csrf_protect · require_roles"]
         RT["API routers<br/>patients · labs · workflows · reviews · system"]
@@ -72,7 +72,7 @@ flowchart TB
     CSRF --> RT
     RT --> BL
     BL --> ORM
-    ORM -->|psycopg 3, TLS| PG
+    ORM -->|psycopg 3 over the service's internal connection string| PG
 ```
 
 **Boundary rules enforced in code**
@@ -198,9 +198,14 @@ flowchart TB
 
     USER -->|HTTPS| NEXT
     NEXT -->|HTTPS /api/* rewrite| UV
-    UV --> CMD
+    CMD -->|starts| UV
     UV -->|internal connection string| PG
 ```
+
+Render terminates TLS at its edge for both services; the application itself sets HSTS
+whenever `COOKIE_SECURE` is on. The `DATABASE_URL` is used exactly as Render provides it and the
+code sets no `sslmode`, so the database hop relies on Render's private networking rather than on
+a TLS setting this project configures.
 
 Notes that matter operationally:
 

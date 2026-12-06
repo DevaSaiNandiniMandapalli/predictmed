@@ -8,10 +8,11 @@ from .routers import auth, labs, patients, reviews, system, workflows
 
 settings = get_settings()
 
-# Swagger is a development convenience; production serves the schema only when
-# ENABLE_API_DOCS=true is set deliberately.
-_docs_url = "/docs" if settings.enable_api_docs else None
-_openapi_url = "/openapi.json" if settings.enable_api_docs else None
+# Swagger is a development convenience. Production never serves the schema, even if a
+# stray ENABLE_API_DOCS=true is set there: the control must not depend on a dashboard value.
+_docs_enabled = settings.enable_api_docs and settings.environment != "production"
+_docs_url = "/docs" if _docs_enabled else None
+_openapi_url = "/openapi.json" if _docs_enabled else None
 
 app = FastAPI(
     title=settings.app_name,
@@ -75,6 +76,6 @@ for module in (auth, patients, labs, workflows, reviews, system):
 @app.get("/")
 def root():
     payload = {"app": settings.app_name, "version": settings.version, "health": "/api/health"}
-    if settings.enable_api_docs:
+    if _docs_enabled:
         payload["docs"] = "/docs"
     return payload

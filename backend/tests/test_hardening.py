@@ -1,4 +1,9 @@
 """Security hardening: response headers, login throttling, docs exposure."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 from app.config import get_settings
 from app.security import login_throttle
 
@@ -23,6 +28,24 @@ def test_hsts_only_when_cookies_are_secure(client):
 def test_swagger_is_available_in_development(client):
     assert get_settings().enable_api_docs is True
     assert client.get("/openapi.json").status_code == 200
+
+
+def _docs_urls(environment: str) -> str:
+    """Read docs_url/openapi_url of a fresh import, since they are fixed at import time."""
+    env = {**os.environ, "ENVIRONMENT": environment,
+           "DATABASE_URL": "sqlite:///./test_predictmed.db"}
+    out = subprocess.run(
+        [sys.executable, "-c", "from app.main import app; print(app.docs_url, app.openapi_url)"],
+        env=env, capture_output=True, text=True, check=True,
+        cwd=str(Path(__file__).resolve().parent.parent),
+    )
+    return out.stdout.strip()
+
+
+def test_swagger_is_never_served_in_production():
+    # The gate must not depend on ENABLE_API_DOCS being set correctly in the dashboard.
+    assert _docs_urls("production") == "None None"
+    assert _docs_urls("development") == "/docs /openapi.json"
 
 
 def test_login_is_throttled_after_repeated_failures(client):

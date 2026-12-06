@@ -1,5 +1,7 @@
 """Synthetic, de-identified demo data. Run: python -m app.seed"""
+import os
 import random
+import secrets
 from datetime import date, timedelta
 
 from sqlalchemy import select
@@ -11,12 +13,35 @@ from .security import hash_password
 
 random.seed(20260201)
 
-USERS = [
-    ("admin@predictmed.health", "Admin User", "admin", "PredictMed#2026"),
-    ("reviewer@predictmed.health", "Dr. Nila Raman", "reviewer", "PredictMed#2026"),
-    ("analyst@predictmed.health", "Arun Kumar", "analyst", "PredictMed#2026"),
-    ("viewer@predictmed.health", "Viewer Account", "viewer", "PredictMed#2026"),
+ROLE_ACCOUNTS = [
+    ("admin@predictmed.health", "Admin User", "admin"),
+    ("reviewer@predictmed.health", "Dr. Nila Raman", "reviewer"),
+    ("analyst@predictmed.health", "Arun Kumar", "analyst"),
+    ("viewer@predictmed.health", "Viewer Account", "viewer"),
+    # Restricted account for evaluators: data entry and workflow runs, no user
+    # administration, no audit log, and no clinical decisions.
+    ("demo@predictmed.health", "Evaluation Demo", "analyst"),
 ]
+
+
+def demo_password() -> str:
+    """Seed password: SEED_DEMO_PASSWORD, else a fixed development-only default.
+
+    A freshly seeded production database gets a random password printed once to the
+    deployment log, so no published credential works anywhere real.
+    """
+    configured = os.getenv("SEED_DEMO_PASSWORD")
+    if configured:
+        return configured
+    if os.getenv("ENVIRONMENT", "development") == "production":
+        generated = secrets.token_urlsafe(18)
+        print(f"Generated seed password (shown once, store it now): {generated}")
+        return generated
+    return "PredictMed#2026"
+
+
+SEED_PASSWORD = demo_password()
+USERS = [(email, name, role, SEED_PASSWORD) for email, name, role in ROLE_ACCOUNTS]
 
 PATIENT_SPECS = [
     ("PT-1042", "female", 1968, 9, -3.4, "umol/L", 2),
@@ -72,6 +97,13 @@ def seed() -> None:
     try:
         if db.scalar(select(User).limit(1)):
             print("Seed skipped: data already present")
+            # Long-lived databases still gain the evaluator account on redeploy.
+            demo = db.scalar(select(User).where(User.email == "demo@predictmed.health"))
+            if not demo:
+                db.add(User(email="demo@predictmed.health", full_name="Evaluation Demo",
+                            role="analyst", password_hash=hash_password(SEED_PASSWORD)))
+                db.commit()
+                print("Added the restricted evaluator account demo@predictmed.health")
             return
 
         users = {}

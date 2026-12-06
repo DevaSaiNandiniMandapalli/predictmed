@@ -18,6 +18,12 @@ class Settings(BaseSettings):
     # /api, so in normal use requests are same-origin.
     cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
     max_import_rows: int = 5000
+    # Failed sign-ins allowed per (IP, email) before the pair is locked out.
+    login_max_failures: int = 8
+    login_lockout_seconds: int = 300
+    # Swagger is convenient locally and is switched off in production.
+    enable_api_docs: bool = True
+    security_headers: bool = True
 
     @field_validator("database_url")
     @classmethod

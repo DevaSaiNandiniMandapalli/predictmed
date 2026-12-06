@@ -135,7 +135,7 @@ The panel still gets the technical content, in this order, in about four minutes
 1. **The loop** - capture, analyse, explain, orchestrate, review, audit - and the human decision at the end.
 2. **The refusal** - no approved model, no credentialed dataset, so no accuracy claim, and the API reports
    the blocked state with four named blockers.
-3. **The numbers** - 44 backend tests, 22 end-to-end tests, 43 API checks, 10 tables, 8 stages, 4 roles.
+3. **The numbers** - 45 backend tests, 22 end-to-end tests, 43 API checks, 10 tables, 8 stages, 4 roles.
 4. **The evidence** - name the documents: `POC_TESTING_REPORT.md`, `SECURITY_ARCHITECTURE.md`,
    `API_REFERENCE.md`, `LIMITATIONS_AND_FUTURE_SCOPE.md`, and the architecture set.
 

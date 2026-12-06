@@ -28,15 +28,15 @@ Document authored by Lemon Code, an AI agent, on behalf of team DARKSEC.
 | 8 | Security facts vs source | `security.py`, `config.py`, `manage.py`, `next.config.ts` | Argon2 params, cookie names, header set, throttling 8/300 s, 12 h TTL, 4 roles: all match |
 | 9 | API reference vs live schema | `/openapi.json` compared with `API_REFERENCE.md` | 27 paths / 32 operations, 0 missing, 0 extra |
 | 10 | Diagrams render | `@mermaid-js/mermaid-cli` 11.17.1 over every `mermaid` block in `docs/stage2` | `blocks=12 failures=0` (re-run after the corrections) |
-| 11 | Cross-document numbers | 44 / 22 / 43 tests, 27 paths, 32 operations, 12 patients, 23 screenshots | consistent across all documents and the deck |
-| 12 | Documentation hygiene | `verify_docs.py` (sections, placeholders, screenshot refs) | `missing=[] placeholders=[]` on all 14 documents, 23 images present, `total problems: 0` |
-| 13 | Internal links | `linkcheck.py` | 6 links, 0 problems |
+| 11 | Cross-document numbers | 45 / 22 / 43 tests, 27 paths, 32 operations, 12 patients, 23 screenshots | consistent across all documents and the deck |
+| 12 | Documentation hygiene | `verify_docs.py` (team-side script, not in the repository; sections, placeholders, screenshot refs) | `missing=[] placeholders=[]` on all 14 documents, 23 images present, `total problems: 0` |
+| 13 | Internal links | `linkcheck.py` (team-side script) | 6 links, 0 problems |
 | 14 | Claim hygiene | grep for accuracy/AUC/validation/eGFR-formula claims | only explicit disclaimers found; no overclaim |
 | 15 | Credential hygiene | grep for password/token assignments in `docs/stage2` | none present |
 | 16 | Demo guide vs application routes | guide steps compared with `frontend/app` routes and `AppShell` nav labels | all referenced screens exist; labels corrected to navigation wording |
 | 17 | Live deployment reachable | `curl` to both Render services | web `/login` 200; API `/api/health` 200 with `database.connected: true`, `environment: production` |
 | 18 | Local application behaviour | Playwright suite against the production build (`next start`, local API) | `22 passed` (1.4 m) |
-| 19 | Backend behaviour | `pytest -q` | 44 passed, 0 failed |
+| 19 | Backend behaviour | `pytest -q` | 45 passed, 0 failed |
 | 20 | Functional API checks | `api_check.py` against the local API | 43/43 pass |
 | 21 | Frontend static checks | `npx tsc --noEmit`, `npx eslint .` | TypeScript clean; ESLint 0 errors, 6 warnings (all pre-existing `react-hooks` advisories) |
 | 22 | Production build | `npm run build` | succeeds; all 27 routes compiled |
@@ -132,12 +132,14 @@ Service names are as they exist today: `predictmed-web` (srv-dc612tgu01pc73as5dn
    log line reports the rotation, then **delete both variables** and deploy again. Do the same for any other
    account whose password was visible in an earlier commit.
 2. **Confirm the evaluator account exists with the lowest sufficient role.** Sign in as an administrator and
-   check the user list; the evaluation account must be `analyst@predictmed.health` with role `analyst`, and its
-   password must be shared only through the submission channel, never in the repository.
+   check the user list; the evaluation account is `demo@predictmed.health` with role `analyst` (seeded by
+   `app.seed`, and the identity named in the README, the security document and the seed). An
+   `analyst@predictmed.health` account also exists with the same role; hand over the one you intend to use
+   and share its password only through the submission channel, never in the repository.
 3. **Confirm the security environment variables on `predictmed-api`:** `ENVIRONMENT=production`,
    `COOKIE_SECURE=true`, `CORS_ORIGINS=["https://predictmed-web.onrender.com"]`, `DATABASE_URL` set from the
-   internal connection string, and `ENABLE_API_DOCS` **absent or `false`** so `/docs` and `/openapi.json`
-   return 404 in production.
+   internal connection string. `/docs` and `/openapi.json` return 404 whenever `ENVIRONMENT=production`,
+   independently of `ENABLE_API_DOCS`; set `ENABLE_API_DOCS=false` as well for a single obvious state.
 4. **Do not set `SEED_DEMO_PASSWORD` in production.** In production the seed generates a random password for
    each seeded account; that is the intended behaviour.
 5. **Confirm the database expiry date.** `predictmed-db` is a free-tier instance expiring **29 December 2026**.
@@ -304,7 +306,7 @@ screenshots); the deck is a valid OOXML package of 27 slides, 27 notes pages and
 malformed parts and 0 broken relationships; every notes page matches `PRESENTATION_SPEAKER_NOTES.md` verbatim
 (27/27) and the 25 `TIMING` markers run contiguously from 0:00 to 20:00; the geometry audit reports
 `slides=27 problems=0` with no overflow, so the slide 16 caption collision is gone; 12 Mermaid blocks render
-with 0 failures; 44 backend tests, 22 Playwright tests and 43 API checks pass; TypeScript is clean, ESLint
+with 0 failures; 45 backend tests, 22 Playwright tests and 43 API checks pass; TypeScript is clean, ESLint
 reports 0 errors (6 pre-existing warnings) and the production build succeeds; documentation checks report
 `total problems: 0` and 6 internal links with 0 problems; both live services answer 200.
 

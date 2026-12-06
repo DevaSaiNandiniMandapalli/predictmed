@@ -217,8 +217,8 @@ Any `postgresql://` DSN is accepted; the settings validator rewrites it to
 ### 6.2 Docker, single command
 
 ```bash
-docker run --rm -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=predictmed -p 5432:5432 postgres:16
-export DATABASE_URL="postgresql://postgres:dev@127.0.0.1:5432/predictmed"
+docker run --rm -e POSTGRES_PASSWORD=CHANGE_ME -e POSTGRES_DB=predictmed -p 5432:5432 postgres:16
+export DATABASE_URL="postgresql://postgres:CHANGE_ME@127.0.0.1:5432/predictmed"
 ```
 
 The repository has no `compose.yaml`; the API is still run with uvicorn as above.

@@ -49,7 +49,7 @@ cookie in an `X-CSRF-Token` header. A missing or wrong token is rejected with `4
 logic runs. The token is also returned in the login response body for single-page clients.
 
 ```
-X-CSRF-Token: mtIza96GZD7aemzxFLGN3Xfa38OOQ6ieG0rBEw82M-k
+X-CSRF-Token: <value of the pm_csrf cookie>
 ```
 
 ### 1.5 Pagination
@@ -331,9 +331,19 @@ Chronological ascending, not paginated: one patient's series is bounded in pract
   "source_ref": "csv-2026-06", "dry_run": false }
 ```
 
-Returns `inserted`, `skipped_duplicates`, `rejected` (with a per-row reason) and the effective
-`source_ref`. `dry_run: true` performs every check and writes nothing. Rows beyond `MAX_IMPORT_ROWS`
-(5000) are refused. Writes `lab.imported` with the counts.
+Returns the row counts plus per-row detail for what was skipped:
+
+```json
+{ "imported": 2, "duplicates": [ { "row": 3, "date": "2026-06-01" } ],
+  "invalid": [ { "row": 4, "reason": "No eGFR or creatinine value" } ], "total": 4 }
+```
+
+`dry_run: true` performs every check and writes nothing, and answers
+`{ "dry_run": true, "accepted": 2, "duplicates": [...], "invalid": [...], "total": 4 }` — note
+`accepted` (a count) on the dry run versus `imported` when rows are written. `source_ref` is taken
+from the request and applied to every row; duplicates are detected on `(observation_date,
+source_ref)` within the patient. Rows beyond `MAX_IMPORT_ROWS` (5000) are refused. Writes
+`lab.imported` with `accepted`/`duplicates`/`invalid`/`source_ref`.
 
 ### 6.4 GET /api/labs
 
@@ -599,7 +609,8 @@ model as a clinical aid.
   "patient.created","review.approved","workflow.cancelled","workflow.created","workflow.executed"] }
 ```
 
-The list is derived with `SELECT DISTINCT action`, so it grows with the deployment rather than being
+The sample above is a subset: the code also emits `patient.updated`, `review.returned` and
+`user.created`. The list is derived with `SELECT DISTINCT action`, so it grows with the deployment rather than being
 hard-coded.
 
 ### 10.7 GET /

@@ -8,7 +8,7 @@
 | Test date | 29 November 2026 |
 | Environment | Local Linux workspace, Python 3.13.15, Node 24.21.0, SQLite 3, Next.js 16 production build |
 | Data | Synthetic only — 12 seeded patients with longitudinal renal panels |
-| Verdict | Backend **44/44 passed**, Playwright **22/22 passed**, API functional **43/43 passed**, security checks **as specified** |
+| Verdict | Backend **45/45 passed**, Playwright **22/22 passed**, API functional **43/43 passed**, security checks **as specified** |
 
 Everything in this report was executed against the current branch, not against the live Render
 deployment. Numbers are exact counts from the commands shown in §8; nothing is estimated. Where a run
@@ -32,7 +32,7 @@ observed status is the one the API contract states.
 
 ---
 
-## 2. Backend test suite — 44 passed
+## 2. Backend test suite — 45 passed
 
 Command (from `backend/`):
 
@@ -41,8 +41,8 @@ Command (from `backend/`):
 ```
 
 ```
-............................................                             [100%]
-44 passed
+.............................................                            [100%]
+45 passed
 ```
 
 Exit code 0. Distribution:
@@ -50,12 +50,12 @@ Exit code 0. Distribution:
 | File | Tests | Areas covered |
 | --- | ---: | --- |
 | `tests/test_auth.py` | 8 | Login success/failure, unknown account, session identity, logout, CSRF enforcement, inactive user, permissions payload |
-| `tests/test_hardening.py` | 5 | API security headers, HSTS only with secure cookies, Swagger available in development, lockout after repeated failures, counter reset on success |
+| `tests/test_hardening.py` | 6 | API security headers, HSTS only with secure cookies, Swagger available in development, Swagger never served when `ENVIRONMENT=production`, lockout after repeated failures, counter reset on success |
 | `tests/test_labs.py` | 4 | Newest-first ordering with pagination, filters by unit and patient code, unknown unit rejected `422`, authentication required |
 | `tests/test_patients.py` | 11 | Create and list, duplicate code `409`, invalid payload, laboratory value required, future observation date rejected, source-linked trends and explanation, import duplicate detection, mixed creatinine units never converted, provenance fields, list payload trimmed, data-quality reporting |
 | `tests/test_system.py` | 5 | Health, root metadata, dashboard counts, readiness blockers, dataset register |
 | `tests/test_workflows.py` | 11 | Create, execute all eight stages, stage payloads, evidence fingerprint, re-execute guard 409, cancel, role restrictions, review creation, decision validation, review workspace tabs |
-| **Total** | **44** | |
+| **Total** | **45** | |
 
 Representative expectations asserted in the suite:
 
@@ -116,6 +116,11 @@ patients.
 ```
 TOTAL 43 | PASS 43 | FAIL 0
 ```
+
+`api_check.py` and `verify_docs.py` are team-side scripts run from the project root and are not
+committed to the repository; the equivalent public gate is the 35-check `post_deploy_smoke.py`
+shipped in the submission pack. All figures in this report were re-run on branch
+`stage2-submission-preparation` before submission.
 
 | # | Check | Request | Expected | Actual | Result |
 | ---: | --- | --- | ---: | ---: | --- |
@@ -275,7 +280,7 @@ are the images embedded in the presentation, so the deck shows the real applicat
 
 | # | Expectation | Actual | Verdict |
 | ---: | --- | --- | --- |
-| E1 | Backend suite passes with no failures | 44 passed, exit 0 | Met |
+| E1 | Backend suite passes with no failures | 45 passed, exit 0 | Met |
 | E2 | Playwright passes on desktop and mobile | 22 passed (11 + 11) | Met |
 | E3 | API contract matches `API_REFERENCE.md` | 43/43 checks match documented codes | Met |
 | E4 | Unauthenticated access is refused | `401` on every protected read | Met |
@@ -361,7 +366,7 @@ known limitations).
 
 ## 10. Conclusion
 
-The POC passes its own test suite at every layer that can be exercised with synthetic data: 44 backend
+The POC passes its own test suite at every layer that can be exercised with synthetic data: 45 backend
 tests, 22 end-to-end browser tests across desktop and phone, and 43 API functional checks including the
 negative and role-restricted cases. The security controls behave as documented: Argon2id storage,
 hashed server-side sessions, session-bound CSRF tokens, server-enforced RBAC, lockout after eight failures,

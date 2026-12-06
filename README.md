@@ -124,7 +124,7 @@ runs `alembic upgrade head` and the idempotent seed before `uvicorn` starts.
 | `ENVIRONMENT=production` | disables the SQLite-only startup path and enables the password-rotation hook |
 | `COOKIE_SECURE=true` | marks session/CSRF cookies `Secure` and enables HSTS |
 | `CORS_ORIGINS=["https://predictmed-web.onrender.com"]` | only the deployed frontend may call the API directly |
-| `ENABLE_API_DOCS` | unset or false in production hides `/docs` and `/openapi.json` |
+| `ENABLE_API_DOCS` | **never served in production**: `environment=production` disables `/docs` and `/openapi.json` whatever this value is; it only matters outside production |
 | `SEED_DEMO_PASSWORD` | optional fixed seed password; omit it to get a random one printed to the deploy log |
 
 The frontend service needs `API_ORIGIN=https://predictmed-api.onrender.com`; its Next.js
@@ -133,8 +133,10 @@ The frontend service needs `API_ORIGIN=https://predictmed-api.onrender.com`; its
 ### Rotating the exposed administrator password
 
 A development password was published in earlier versions of this repository and on the
-sign-in page. The repository no longer contains it, but any deployment that ran the old seed
-may still accept it, so rotate the administrator account:
+sign-in page. It is still the **local development fallback** in `backend/app/seed.py` (used only
+when `ENVIRONMENT` is not `production`) and appears in the committed Playwright specs; production
+never uses it, because the production seed generates a random password. Any deployment that ran
+the old seed may still accept it, so rotate the administrator account:
 
 1. In the Render dashboard open `predictmed-api` → *Environment* and set
    `ROTATE_PASSWORD_EMAIL=admin@predictmed.health`
@@ -166,9 +168,11 @@ required manual step before evaluators are invited.
 * Failed sign-ins are throttled per (IP, email): 8 failures, then `429` with `Retry-After`
   for 5 minutes. A successful sign-in clears the counter.
 * `Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
-  `Permissions-Policy`, `Cross-Origin-Opener-Policy` and HSTS are sent by both the Next.js
-  frontend and the FastAPI API.
-* Swagger/OpenAPI is closed in production unless `ENABLE_API_DOCS=true` is set on purpose.
+  `Permissions-Policy`, `Cross-Origin-Opener-Policy` are sent by both the Next.js frontend and the
+  FastAPI API; HSTS is added when the deployment is HTTPS (`COOKIE_SECURE=true` on the API,
+  `NODE_ENV=production` on the frontend).
+* Swagger and `/openapi.json` are **never served in production** (`environment=production`), and
+  are on by default in development.
 * Every privileged action writes an audit record; RBAC is enforced in the backend, not the UI.
 
 ### Free-tier caveats and database expiry
@@ -217,7 +221,7 @@ labs, trends, explanation, workflows and CSV import), `/api/labs`, `/api/workflo
 ## Checks
 
 ```bash
-cd backend  && ../.venv/bin/python -m pytest -q      # 44 tests
+cd backend  && ../.venv/bin/python -m pytest -q      # 45 tests
 cd backend  && ../.venv/bin/pip check && ../.venv/bin/pip-audit -r requirements.txt
 cd frontend && npm run typecheck && npm run lint
 cd frontend && npm run build

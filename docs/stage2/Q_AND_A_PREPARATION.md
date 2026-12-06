@@ -26,7 +26,7 @@ one, and the questions we should never bluff.
 
 | Fact | Value |
 | --- | --- |
-| Backend tests | 44 passing (`pytest`, 6 files) |
+| Backend tests | 45 passing (`pytest`, 6 files) |
 | End-to-end browser tests | 22 passing (Playwright, desktop 1440×900 + Pixel 7 viewport) |
 | API functional checks | 43 passing, including negative and role-restricted cases |
 | API surface | 27 documented paths, 6 routers, OpenAPI served only when `ENABLE_API_DOCS` is on |
@@ -197,7 +197,7 @@ unauthenticated calls returning 401.
 ### F. Testing and quality
 
 **F1. What did you actually run?**
-44 backend tests with `pytest`, 22 Playwright tests across desktop and a phone viewport, and 43 API
+45 backend tests with `pytest`, 22 Playwright tests across desktop and a phone viewport, and 43 API
 functional checks written as an end-to-end script covering success, negative and permission cases. The
 counts, commands and outputs are in `POC_TESTING_REPORT.md` §8.
 

@@ -127,7 +127,7 @@ packet for review.
 | NFR-09 | Maintainability | One calculation source (`analytics.py`), typed API schemas, migration-managed schema |
 | NFR-10 | Portability | SQLite for local development, PostgreSQL in deployment via `DATABASE_URL` |
 | NFR-11 | Accessibility basics | Semantic landmarks, labelled form controls, keyboard-operable tabs, visible focus states, `aria-live` status messages |
-| NFR-12 | Testability | 44 backend tests, 22 Playwright end-to-end tests, typecheck, lint and production build in CI-equivalent local runs |
+| NFR-12 | Testability | 45 backend tests, 22 Playwright end-to-end tests, typecheck, lint and production build in CI-equivalent local runs |
 
 ---
 
@@ -603,7 +603,7 @@ Operational consequences of the free tier, stated so they are not surprises:
 
 Current results (this Stage 2 branch):
 
-* Backend: **44 passed** (8 auth, 11 patients, 4 labs, 11 workflows, 5 system, 5 hardening).
+* Backend: **45 passed** (8 auth, 11 patients, 4 labs, 11 workflows, 5 system, 6 hardening).
 * End-to-end: **22 passed** across desktop and mobile projects.
 * `pip check`: no broken requirements; `pip-audit`: no known vulnerabilities.
 * TypeScript: clean. ESLint: 0 errors, 6 warnings. Production build: succeeds.

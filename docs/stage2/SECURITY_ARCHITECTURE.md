@@ -332,7 +332,7 @@ immutable storage are future work (§10).
 | Backups | Render's managed plan provides them; **not configured or tested by the team** |
 | Data retention | POC data is disposable; dataset renewal/expiry is documented in the architecture document |
 | Access to the database | Only operators with Render dashboard access; no shared credentials in the repository |
-| Secrets in the repository | None. `DATABASE_URL`, `SECRET` values and seed passwords come from environment variables; the previously exposed development password was removed from the UI and README, and a rotation procedure was added |
+| Secrets in the repository | No production secret is committed. `DATABASE_URL` and seed passwords come from environment variables. **Caveat:** the previously exposed development password was removed from the UI and README but remains the local-development fallback in `backend/app/seed.py` and in three Playwright specs; it is never used when `ENVIRONMENT=production`. A rotation procedure is documented |
 | Logs | Application logs contain request paths and errors, not passwords or tokens; audit `detail_json` never includes credentials |
 | PII minimisation | Patients are identified by `patient_code`, `sex`, `birth_year` and free-text notes. No name, address, MRN or contact detail is modelled |
 | Export | No export or download endpoint exists in the POC |
